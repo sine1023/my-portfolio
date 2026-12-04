@@ -1,5 +1,17 @@
 import { headers } from "next/headers";
-import { supabase } from "../../../lib/supabaseClient";
+import { createClient } from "@supabase/supabase-js";
+
+// 방문 기록 DB 함수는 이 서버만 부를 수 있어요 (2026-12-04) — 비밀값을 헤더로 보내면 DB가 확인해요.
+// 비밀값은 Vercel 환경변수 PORTFOLIO_LOG_KEY, DB엔 그 sha256만 있어요(portfolio_log_key 표).
+// 예전엔 공개 키로 누구나 DB 함수를 직접 불러 IP 같은 값을 마음대로 넣을 수 있었어요.
+const supabase = createClient(
+  "https://rvelspdvmeuowxiwpoxc.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ2ZWxzcGR2bWV1b3d4aXdwb3hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5NjAwNjIsImV4cCI6MjEwNTUzNjA2Mn0.Yjt4689ORgyFzIZIeayMDVgK9EhR0r3RuuRM7cQ2K4Y",
+  {
+    global: { headers: { "x-portfolio-log-key": process.env.PORTFOLIO_LOG_KEY || "" } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  }
+);
 
 // 포트폴리오 열람 기록 — 브라우저(ViewTracker)가 보내면, 서버가 Vercel이 붙여주는 위치 정보(도시·나라)를 더해 저장해요.
 // 검색엔진·링크 미리보기 봇은 기록하지 않아요.
