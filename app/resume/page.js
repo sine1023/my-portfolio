@@ -32,6 +32,10 @@ export async function generateMetadata() {
 
 const SITE_URL = "https://jaedi.kr";
 
+// 이력서에는 사이드 프로젝트를 앞에서부터 이 개수만 보여주고, 나머지는 제목만 한 줄로 묶습니다.
+// (PD 이력서라 개발 항목이 너무 길어지지 않게. 홈페이지에는 전부 나와요.)
+const RESUME_DEV_LIMIT = 3;
+
 // 프로필 표에서 이미 머리말에 보여주는 항목은 빼고 나머지만 정보줄에 넣습니다.
 const HIDDEN_INFO_KEYS = ["이름", "직군", "총 경력", "현재 상태"];
 
@@ -270,7 +274,8 @@ export default async function ResumePage() {
 
         {devProjects?.length > 0 && (
           <Section ko="사이드 프로젝트" en="Side Projects">
-            {devProjects.map((p) =>
+            <p className="rs-note">59명 팀 운영을 위해 직접 기획·개발한 도구입니다.</p>
+            {devProjects.slice(0, RESUME_DEV_LIMIT).map((p) =>
               p.short ? (
                 // 이력서용 한 줄 설명이 있으면 "제목 — 설명" 한 줄로 (2쪽 안에 들어가게, 기술은 스킬에 따로 있어요)
                 <p className="rs-dev-line" key={p.title}>
@@ -289,6 +294,16 @@ export default async function ResumePage() {
                   <p>{p.desc}</p>
                 </div>
               )
+            )}
+            {devProjects.length > RESUME_DEV_LIMIT && (
+              <p className="rs-dev-line rs-dev-more">
+                그 밖에{" "}
+                {devProjects
+                  .slice(RESUME_DEV_LIMIT)
+                  .map((p) => p.title.replace(/^팀 토리\s*/, ""))
+                  .join(" · ")}{" "}
+                — 전체 목록은 <a href={siteUrl}>{shortUrl(siteUrl)}</a>
+              </p>
             )}
           </Section>
         )}

@@ -23,11 +23,11 @@ export const metadata = {
   metadataBase: new URL("https://my-portfolio-sine3.vercel.app"),
   title: "정성재 — Video PD",
   description:
-    "기획부터 연출, 편집까지 — 현장과 후반작업을 모두 아우르는 PD, 정성재의 포트폴리오입니다.",
+    "생방송 운영과 공연 실시간 송출, 음악 프로그램 연출까지 — 라이브 현장에 강한 PD, 정성재의 포트폴리오입니다.",
   openGraph: {
     title: "정성재 — Video PD",
     description:
-      "기획부터 연출, 편집까지 — 현장과 후반작업을 모두 아우르는 PD, 정성재의 포트폴리오입니다.",
+      "생방송 운영과 공연 실시간 송출, 음악 프로그램 연출까지 — 라이브 현장에 강한 PD, 정성재의 포트폴리오입니다.",
     locale: "ko_KR",
     type: "website",
   },
@@ -35,7 +35,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "정성재 — Video PD",
     description:
-      "기획부터 연출, 편집까지 — 현장과 후반작업을 모두 아우르는 PD, 정성재의 포트폴리오입니다.",
+      "생방송 운영과 공연 실시간 송출, 음악 프로그램 연출까지 — 라이브 현장에 강한 PD, 정성재의 포트폴리오입니다.",
   },
 };
 
