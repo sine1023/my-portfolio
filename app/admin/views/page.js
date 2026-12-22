@@ -87,11 +87,13 @@ export default function ViewsPage() {
   }
   async function removeLink(code, name) {
     if (!window.confirm(`"${name}" 링크를 지울까요? 지금까지의 기록은 남지만 이름 대신 "직접 방문"으로 보여요.`)) return;
-    await supabase.rpc("delete_portfolio_link", { pw, p_code: code });
+    const { error } = await supabase.rpc("delete_portfolio_link", { pw, p_code: code });
+    if (error) { window.alert("지우지 못했어요: " + error.message); return; }
     load();
   }
   async function removeView(id) {
-    await supabase.rpc("delete_portfolio_view", { pw, p_id: id });
+    const { error } = await supabase.rpc("delete_portfolio_view", { pw, p_id: id });
+    if (error) { window.alert("지우지 못했어요: " + error.message); return; }
     setViews((vs) => vs.filter((v) => v.id !== id));
   }
   async function copy(text, key) {

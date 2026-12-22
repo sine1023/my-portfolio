@@ -259,7 +259,8 @@ function LoginGate({ onUnlock }) {
       return;
     }
     if (data === true) {
-      onUnlock(pw);
+      const problem = await onUnlock(pw);
+      if (problem) setError(problem);
     } else {
       setError("비밀번호가 틀렸습니다.");
     }
@@ -348,7 +349,13 @@ export default function AdminPage() {
       .select("data")
       .eq("id", true)
       .single();
-    if (error || !data) {
+    // 내용을 못 불러왔는데 기본 내용으로 열면, 저장할 때 원래 내용이 통째로 덮어써져요 — 열지 않고 알려요.
+    // (PGRST116 = 아직 저장된 내용이 한 번도 없음)
+    if (error && error.code !== "PGRST116") {
+      setLoading(false);
+      return "저장된 내용을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+    }
+    if (!data) {
       setContent(defaultContent);
     } else {
       setContent({ ...defaultContent, ...data.data });
